@@ -1,6 +1,6 @@
 # content 브랜치 세션 인계
 
-최종 갱신: 2026-11-30(세션 종료)
+최종 갱신: 2026-12-02(세션 종료)
 
 목적: `content` 브랜치에서 진행 중인 작업을 세션 간에 이어가기 위한 살아있는 문서. 세부 근거는 각 기획/설계/제작 문서가 우선이며, 이 문서는 "지금 어디까지 왔고 다음에 뭘 할지"만 담는다. 새 세션마다 새 파일을 만들지 않고 이 문서를 직접 수정/삭제/갱신한다.
 
@@ -44,22 +44,22 @@
    - 사용자 확인 후속(2026-11-30): 이동 중 걷기 정지 버그 수정(`UnitArtImageView` 숨김 시 재생 상태 초기화, 회귀 테스트 1건), 이동 중 크기 60% 유지(사용자 판단) - 설계 129 §10.
 0-2. **설계 130(유닛 아이콘·그림 에셋 단일화) 완료(검진·수정 포함), 커밋+push `21a826e`**(2026-11-30). 라이브러리 항목 = 유닛 종류 유일 시각 정의(아이콘 에셋·그림·그림 대체 도형), 8종 기본값 채우기 메뉴, 팔레트·고용·마구간 = 아이콘 / 칸·이동·고스트·도착·정보 패널·전투·배틀 테스트 팔레트 = 그림(없으면 대체 도형). EditMode 1185/1185, 인스톨러 4종(+Battle Test) 실행+저장, CLI Play 3곳 확인. 결과·미확인은 설계 130 §10. 검진(2026-11-30) 후 1·2·3·4·5·6·9·10번 수정(설계 130 §11, EditMode 1181/1181, Field Play 확인). 이어서 8번(라이브러리 주입 DI 단일화, `UnitVisualCatalogProvider`/`IUnitVisualReader`)·11번(기본값 채우기 계획 순수 계산 `UnitVisualDefaultsPlan`) 완료 - EditMode 1185/1185, 인스톨러 4종 재실행+저장, CLI Play 3곳 확인.
    - 확인 후: 검진 여부 → 커밋 범위 = 메인(코드·프레임 PNG/meta 265장·흰 도형 `Assets/Art/Units/Placeholder/`·라이브러리 에셋·프리팹 5(칸 아이콘·이동 아이콘·도착 표시·팔레트 행·칸)·씬 4(Bootstrap·Hub·Field·BattleTest)·테스트, 테이블 7개·폰트 제외) + Docs(설계 129·130 각 2종·이 문서).
-1. 궁수 달리기 재생성: 현재 달리기 25장 모두 활이 오른손(대기·공격은 왼손). 2026-12-01 Ludo 충전 후 Hydra 재생성 → 미리보기 판단 → "채택" 내보내기로 Walk 교체(라이브러리·화살 유지됨).
+1. **궁수 달리기 교체 완료·미커밋**(2026-12-02, 기획 122 §9.3): 글 지시 재생성 A·B는 몸 정면·다리 측면이라 미채택 → 프리셋 동작 이식(`transferMotion`, perspective low·direction S) C(`run_bow`, 걷기 같음)·D(`sprint_bow`+과장 지시) → D 다리 김 → 로컬 다리 0.55배(`ArtSource/UnitAnim/tools/leg_shorten.py`) **D-0.55 채택**, Archer Walk(Front) 내보내기 + 규격 통일 자동 실행(궁수 프레임 101장 861×439px 재저장), EditMode 1191/1191. **인게임(배틀 테스트) 확인 전** - 대기·공격과 전환 시 크기·위치 튐 여부 미확인.
 2. 기획 122 잔여 §6: 방패병·괴수·적대자 그림, 진영 HUD 세부, 전사 2종 배정, 마차·시설·잔해. 그림 제작 플로우: GPT 초안(사용자) → 로컬 비율 보정(`ArtSource/Archer/tools/archer_warp.py`) → 필요 시 AI 다듬기. 비율 측정은 무기 제외 머리 위~발(검사 74:26·창병 75:25·도적 63~68·궁수 72:28).
 3. 설계 121(전투 바닥 스플랫) 인게임 확인(§11) → 검진 여부. 미확인: Field 실전투 화면, 이전 바닥과 밝기 비교.
 4. 보류: 기획 118 토글 체크 상태. 참고(미수정): Field 방향성 지시 패널 위 디버그 줄이 "파티 전체" 탭과 겹침. 기존 오류(미조사): 배틀 테스트 Play 시 `InputManager: 같은 GameObject에 IGameInputActionSource가 없습니다`.
-5. 크레딧: Ludo 잔여 **7.01**(2026-12-01 21:40경 Indie 250 충전).
+5. 크레딧: Ludo 잔여 약 **351**(2026-12-02, Indie 월 400 충전 후 기획 133 18.0·궁수 달리기 약 32 사용).
 0-3. **기획 131·설계 132(기존 UI 에셋 확장 적용) 제작 완료, 커밋+push `619c899`**(2026-11-30). 시설 화면 5종·휴식 진행·상행 준비·인벤토리 팝업 4종·골드 환전·로딩 바에 기존 테두리(큰/작은 패널·버튼·칸·게이지·드롭다운) 적용 - `TownScreenArtSkin`. EditMode 1185/1185, Build Bootstrap·Hub·Field 저장, 720p·1080p 캡처 확인. 사용자 확인·검진은 Ludo 생성·적용 뒤 함께 진행(사용자 결정). 후속 Ludo 후보: 글자 기호 아이콘·목록 행 프레임(필요 시)·지도 표식·도로·지도 바탕·퀘스트 상자(기획 131 §6).
-0-4. **기획 133(UI 에셋 Ludo 추가 생성) 생성 완료, 채택 결정 대기**(2026-11-30). 6종 12장(6.0크레딧, 잔여 약 1.01): 화살표 A1/A2, 닫기 X1/X2, 도시 표식 city_1(city_2 제외), 관문 표식 gate_1(gate_2 제외), 도로 road_1/road_2, 지도 바탕 parch_1/parch_2. 아이콘 8장이 알파 없이 나와 로컬에서 배경 제거. 원본·배경 제거본·결정 시트 = `ArtSource/UI/133/`(README에 job id·판단 메모, 결정 시트 `sheets/ludo133_결정.png`). 퀘스트 상자·목록 행 프레임은 이번 범위 밖.
+0-4. **기획 133·설계 134(UI 에셋 Ludo 추가분) 완결**(2026-12-02). 채택: 화살표 A2(X1 붓 마감, 기준색 재채색)·닫기 X1·도시 C3(카툰·중세)·관문 GA(사용자 스케치 기반, 화살표 로컬 재작성 `ArtSource/UI/133/tools/arrow_path.py`)·지도 M1. 설계 134: 기호 버튼 테두리 없는 아이콘(`SymbolIconArtSkin`, Hub·Field 아트 적용 맨 앞), 지도 표식 192/176px·도로 띠 20px·양피지 바탕 512px 반복(`UITiledScale`), 출발·도착 투명도 깜빡임(`TripMarkerBlink`, 실제 시계 위상). 인게임 확인 이상 없음 → 표식 4배·Minor 처리(§10) → 종합 검진(131·132+133·134) 권장 4건 수정(§11). 커밋+push 메인 `5ae5400`, Docs `5f38ef2`, ArtSource `e5b52c1`, Release `asset2-2026-12-02`(에셋2 증분 32MB). develop·battle·system·ui `5ae5400` fast-forward 병합+push.
+   - 흰 얇은 사각형(옛 미확인): Game 뷰 Gizmos가 그린 Hub 오버레이 캔버스 영역 - 에디터 전용, 게임 UI 문제 아님(설계 134 §11).
+   - 남은 미확인: 다른 지역 표식 겹침(현재 지역은 최소 거리 371px로 문제없음), 확인 창 3종(상인조합·출발·버리기) 실제 화면.
 
-### 다음 세션 할 일 (사용자 지시 2026-11-30)
+### 다음 세션 할 일 (2026-12-02 기준)
 
-1. **Ludo 생성물 점검·채택** - `ArtSource/UI/133/sheets/ludo133_결정.png`를 띄워 사용자 선택 받기: 화살표 A1/A2, 닫기 X1/X2, 도시 C·관문 G 채택 여부(후보 1개씩, G는 32px에서 뭉개짐 - 충전 뒤 재생성 선택지), 지도 M1/M2(바탕·도로 교차 조합 가능). 2026-12-01 21:39 크레딧 충전(이월) - 재생성·퀘스트 상자 등 추가 가능. Ludo URL은 2026-12-07경 만료(원본은 ArtSource에 보관됨).
-2. **적용(설계·제작)** - 채택본을 `Resources/UI/Icons/`(StepArrow·Close·CityMarker·GateMarker, 128px)·`Resources/UI/Textures/`(MapRoad·MapParchment)에 저장 후: ▲▼< >·대화 ▼ 다음 표시 = StepArrow 회전, X = Close(버튼 글자 대체), 상행 지도 도시·관문 표식 프리팹(`TripMapPrefabs`), 출발·도착 = 색 필터(지금처럼 색 곱하기) + **투명도 점멸 추가**(사용자 결정), 도로 = 가로 반복 띠(현재 `TripDebugRoadLine` 단색), 지도 바탕 = `TripPanel/Map/Viewport/Content` 반복 타일. city_1 아래쪽 잔여 점 정리.
-3. **재사용 에셋(기획 131·설계 132) 미확인 점검** - 열어 보지 않은 확인 창(상인조합·출발·버리기), 캡처 전 화면 공통 흰 얇은 사각형(화면 좌표 약 112~744 × 230~585, 활성 UI 그래픽 아님 - 출처 확인), 사용자 인게임 확인(목록 행 ButtonFrame 임시 적용이 어울리는지 → 아니면 Ludo 목록 행 프레임 후보).
-4. **종합 검진** - 기획 131·설계 132 적용분 + 기획 133 적용분을 함께(사용자 결정: 확인·검진은 Ludo 적용 뒤 몰아서). 검진 뒤 커밋(메인: 코드·씬·에셋 / Docs: 131·132·133·색인·이 문서).
+1. **궁수 달리기 인게임 확인** - 배틀 테스트 씬에서 달리기·대기·공격 전환 시 크기·위치. 이상 없으면 커밋(메인: `Assets/Art/Units/Archer/Front/` Attack·Idle·Walk 프레임·meta·클립 / Docs: 기획 122·이 문서 / ArtSource: `UnitAnim/tools/leg_shorten.py`·`2026-12-02/` 타이밍·labels·args, 에셋2(프레임·영상)는 Release 증분) → push → develop 경유 병합.
+2. 메인 `0991a27`(CLAUDE.md 폰트 Fallback 규칙) **미푸시** - 위 커밋과 함께 push·병합.
+3. 기획 122 잔여 §6(방패병·괴수·적대자 그림, 진영 HUD, 마차·시설·잔해) 또는 남은 미확인 2건 - 사용자 지시 대기.
 
-6. 저장 상태(2026-11-30, 세션 종료): 메인 content `619c899`까지 push(설계 129·130 `21a826e`, 기획 131·설계 132 `619c899` - develop·battle·system·ui는 `629884c`, 병합 대기). Docs 131·132·133·색인·이 문서 커밋+push. Merchant_Asset `3b95e77` push(기획 133 README·.gitignore) - **기획 133 생성물(`ArtSource/UI/133/` raw·cut·sheets)은 로컬에만 있음, Release 미업로드**(채택 뒤 에셋2 증분과 함께 업로드). 그 밖 미커밋 유지: `Docs/시나리오 작업물.xlsx`(사용자 작업 중), 메인 폰트 Fallback(처리 결정 대기).
 7. Unity CLI 포트 **17900**(Hyper-V 예약 회피). 다시 끊기면 `netsh interface ipv4 show excludedportrange protocol=tcp`부터 확인. `eval_file`은 메인 스레드 5초 제한 - 내보내기처럼 긴 작업은 400이 와도 진행되므로 결과 파일로 확인.
 
 ### A.3-1 저장소 구조 (2026-11-27 정리)
@@ -67,7 +67,7 @@
 |---|---|---|---|
 | Merchant_VibeCode | 공개(포트폴리오) | `Merchant/` | Unity 코드·게임에 쓰는 그림. `ArtSource/`·`Docs/` 제외 |
 | Merchant_Design | 공개 | `Merchant/Docs/` | 기획·설계·제작 문서·세션 인계 |
-| **Merchant_Asset** | **비공개** | `Merchant/ArtSource/` | 아트 원본 에셋1(텍스트·도구·입력 그림·최종본·`예시/`). 에셋2(생성 프레임·영상 등)는 `ArtSource/.gitignore` 제외 후 Release `asset2-2026-11-27`에 분할 압축(기본 4파트 + add1, 영문 파일명 - Release가 한글을 지움, 복원은 RESTORE.txt) |
+| **Merchant_Asset** | **비공개** | `Merchant/ArtSource/` | 아트 원본 에셋1(텍스트·도구·입력 그림·최종본·`예시/`). 에셋2(생성 프레임·영상 등)는 `ArtSource/.gitignore` 제외 후 Release에 압축 보관(`asset2-2026-11-27` → `asset2-2026-11-29` → `asset2-2026-12-02` 순서로 복원, 영문 파일명 - Release가 한글을 지움, Git Bash tar는 `--force-local`) |
 - 원본 경로는 변수화(기본 `ArtSource/UnitAnim`, PC별 `Tools/Game/Art/Set Unit Anim Source Folder...`).
 - gh CLI 설치·로그인 완료(`C:\Program Files\GitHub CLI\gh.exe`, 기존 Bash 세션 PATH에는 없음 - 전체 경로로 실행).
 - 커밋 시 한 파일에 두 작업이 섞이면 hunk 단위로 나눠 올린다(바이트 단위 patch, `git apply --cached --recount`).
