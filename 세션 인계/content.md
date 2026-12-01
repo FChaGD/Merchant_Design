@@ -56,8 +56,8 @@
 
 ### 다음 세션 할 일 (2026-12-02 기준)
 
-1. **궁수 달리기 인게임 확인** - 배틀 테스트 씬에서 달리기·대기·공격 전환 시 크기·위치. 이상 없으면 커밋(메인: `Assets/Art/Units/Archer/Front/` Attack·Idle·Walk 프레임·meta·클립 / Docs: 기획 122·이 문서 / ArtSource: `UnitAnim/tools/leg_shorten.py`·`2026-12-02/` 타이밍·labels·args, 에셋2(프레임·영상)는 Release 증분) → push → develop 경유 병합.
-2. 메인 `0991a27`(CLAUDE.md 폰트 Fallback 규칙) **미푸시** - 위 커밋과 함께 push·병합.
+1. **궁수 달리기 인게임 확인** - 배틀 테스트 씬에서 달리기·대기·공격 전환 시 크기·위치. 이상 없으면 커밋(메인: `Assets/Art/Units/Archer/Front/` Attack·Idle·Walk 프레임·meta·클립 + 내보내기가 만든 공용 컨트롤러 변경 `UnitBase.controller`·새 클립 `UnitBase_{Idle,Walk}_{Left,Right}.anim`(설계 129 방향 상태 - 생성 경위 확인 후 포함) / Docs: 기획 122·이 문서 / ArtSource: `UnitAnim/tools/leg_shorten.py`·`2026-12-02/` 타이밍·labels·args, 에셋2(프레임·영상)는 Release 증분) → push → develop 경유 병합.
+2. 메인 `0991a27`(CLAUDE.md 폰트 Fallback 규칙)·Docs `1f1813c` 이후 **미푸시**. 루트 `image.png`(관문 스케치 원본, ArtSource에 복사됨)는 삭제 가능 - 위 커밋과 함께 push·병합.
 3. 기획 122 잔여 §6(방패병·괴수·적대자 그림, 진영 HUD, 마차·시설·잔해) 또는 남은 미확인 2건 - 사용자 지시 대기.
 
 7. Unity CLI 포트 **17900**(Hyper-V 예약 회피). 다시 끊기면 `netsh interface ipv4 show excludedportrange protocol=tcp`부터 확인. `eval_file`은 메인 스레드 5초 제한 - 내보내기처럼 긴 작업은 400이 와도 진행되므로 결과 파일로 확인.
