@@ -1,10 +1,39 @@
 # content 브랜치 세션 인계
 
-최종 갱신: 2026-12-02(세션 종료)
+최종 갱신: 2026-12-04(세션 종료)
 
 목적: `content` 브랜치에서 진행 중인 작업을 세션 간에 이어가기 위한 살아있는 문서. 세부 근거는 각 기획/설계/제작 문서가 우선이며, 이 문서는 "지금 어디까지 왔고 다음에 뭘 할지"만 담는다. 새 세션마다 새 파일을 만들지 않고 이 문서를 직접 수정/삭제/갱신한다.
 
 > 문서 관리(2026-10-30~): `Docs/`는 문서 전용 저장소(https://github.com/FChaGD/Merchant_Design.git, `main`). 기획은 `기획/시스템/`·`기획/콘텐츠/`로 분리, 번호는 공용.
+
+---
+
+## B. 발단 #1~#2 구현화 (2026-12-03~, 활성 — 다음 세션 시작점)
+
+원칙: #1~#2에 반드시 필요한 요소만 설계·제작, 구체화가 필요한 시스템은 116에 기록만. 씬 흐름 Opening(새 게임) → Hub → Field → Hub. Bootstrap Play = Hub·전부 해금(디버깅용).
+근거: 기획 135(상세화 #1~#2, 확정)·136(4.5 점검). 설계 137~142 확정, 제작 순서 137→142, 각 설계마다 `_제작계획.md` 작성 후 이 세션 인라인 제작.
+진행 기록(ledger): `.superpowers/sdd/<계획 이름>/progress.md`(메인 저장소 gitignore, 로컬에만 있음) - 재개 시 여기부터 읽는다.
+
+| 설계 | 내용 | 상태 |
+|---|---|---|
+| 137 기능 해금 기반 | 해금 테이블·모드(조건/전부), 이동 게이지 바 포함 관리 대상 | 제작+Play 실측 완료(ALL 1224) |
+| 138 시나리오 이동 | `scenario_move`, '이동' 버튼 페이드 인 | 제작+Play 실측 완료(ALL 1253) |
+| 139 도착 단계 검문 | 도착 이벤트 실행 | 제작+Play 실측 완료(ALL 1261) |
+| 140 상행 중 연출 | 중앙 자리·초상 카탈로그·밝기·등장 연출(intro) | 제작+Play 실측 완료 |
+| 141 오프닝·새 게임 | 새 게임 초기화·Opening 씬·오프닝 진행·대사창·배경·비네팅·획득 안내·사물 그림 | **Task 1~8 코드 작성 완료, 테스트 일부·Task 9(실측) 남음** |
+| 142 메뉴 버튼 | 우측 상단 메뉴 | 미착수(계획 작성부터) |
+
+### B.1 다음 세션 할 일
+1. 141 남은 테스트: `AcquisitionNoticeQueueTests`·`DialogueStageTests`·`EncounterContentAssetTests`(Opening.yarn 노드 검사 포함). 통과분: NewGameStarter 3·EventEffectCommands 22·EventEncounterDirector 32·OpeningStageView 4·OpeningStageCommands 15·OpeningDirector 2.
+2. 141 Task 9: `Build Bootstrap Scene`(NewGameManager·OpeningCoordinator 추가)·`Build Hub Scene`(오프닝 화면)·`Build Opening Scene`(신규 씬) CLI 실행·저장 → Opening Play 통합 실측(검정·대사창 → 숲 → 선택지 3회·사물 그림·획득 안내 → 비네팅 → '이동' → Field) → 1280x720 겹침 점검 → Bootstrap Play 회귀 → ALL(백그라운드).
+3. 142 계획 작성 → 제작 → 획득 안내 패널과 메뉴 버튼 겹침 재점검.
+4. 137~142 전체 검진(사용자 지시: 1~2단계 구현 전부 끝난 뒤).
+5. 메인 저장소 커밋은 사용자 확인 후(137~141 전부 미커밋). 커밋 제외: `LiberationSans SDF - Fallback.asset`, 사용자 몫 `Art/Units/Archer`·`UnitBase_*.anim`.
+
+### B.2 주의
+- run_tests가 Unity 에디터 창이 백그라운드일 때 5분 이상 멈춤 → 사용자에게 에디터 창을 띄워 달라고 요청.
+- Play 실측에 ScreenCapture 쓰지 말 것(플레이어 루프 정지 사례).
+- 오프닝 Placeholder: 마차 `Wagon01`, 쪽지·조형물 `placeholder-personal-1/2`, 숲 배경 단색 - 5단계(적용)에서 테이블 행·그림으로 교체.
 
 ---
 
@@ -122,7 +151,7 @@
 
 ---
 
-## 0. 콘텐츠 기획 (2026-10-30~, 대기 - 사용자 엑셀 대기)
+## 0. 콘텐츠 기획 (2026-10-30~, 현재 진행은 §B)
 
 ### 0.1 배경
 시스템은 대부분 구현됐지만 콘텐츠는 비어 있다. 테이블·Yarn 값은 전부 Placeholder 또는 테스트용(용병 "직업이름N", 도시 "도시 이름 N", 아이템 `placeholder-*`, 이벤트 E1~E4·QuestTest·Rest_*, Quest.xlsx 헤더만).
