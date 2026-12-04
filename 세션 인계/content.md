@@ -1,6 +1,6 @@
 # content 브랜치 세션 인계
 
-최종 갱신: 2026-12-04(세션 종료)
+최종 갱신: 2026-12-04(142까지 제작 완료)
 
 목적: `content` 브랜치에서 진행 중인 작업을 세션 간에 이어가기 위한 살아있는 문서. 세부 근거는 각 기획/설계/제작 문서가 우선이며, 이 문서는 "지금 어디까지 왔고 다음에 뭘 할지"만 담는다. 새 세션마다 새 파일을 만들지 않고 이 문서를 직접 수정/삭제/갱신한다.
 
@@ -20,18 +20,19 @@
 | 138 시나리오 이동 | `scenario_move`, '이동' 버튼 페이드 인 | 제작+Play 실측 완료(ALL 1253) |
 | 139 도착 단계 검문 | 도착 이벤트 실행 | 제작+Play 실측 완료(ALL 1261) |
 | 140 상행 중 연출 | 중앙 자리·초상 카탈로그·밝기·등장 연출(intro) | 제작+Play 실측 완료 |
-| 141 오프닝·새 게임 | 새 게임 초기화·Opening 씬·오프닝 진행·대사창·배경·비네팅·획득 안내·사물 그림 | **Task 1~8 코드 작성 완료, 테스트 일부·Task 9(실측) 남음** |
-| 142 메뉴 버튼 | 우측 상단 메뉴 | 미착수(계획 작성부터) |
+| 141 오프닝·새 게임 | 새 게임 초기화·Opening 씬·오프닝 진행·대사창·배경·비네팅·획득 안내·사물 그림 | 제작+Play 실측 완료(ALL 1333) |
+| 142 메뉴 버튼 | 우측 상단 메뉴 버튼(동작 없음), 재화 HUD 왼쪽 이동 | 제작+Play 실측 완료 |
 
-### B.1 다음 세션 할 일
-1. 141 남은 테스트: `AcquisitionNoticeQueueTests`·`DialogueStageTests`·`EncounterContentAssetTests`(Opening.yarn 노드 검사 포함). 통과분: NewGameStarter 3·EventEffectCommands 22·EventEncounterDirector 32·OpeningStageView 4·OpeningStageCommands 15·OpeningDirector 2.
-2. 141 Task 9: `Build Bootstrap Scene`(NewGameManager·OpeningCoordinator 추가)·`Build Hub Scene`(오프닝 화면)·`Build Opening Scene`(신규 씬) CLI 실행·저장 → Opening Play 통합 실측(검정·대사창 → 숲 → 선택지 3회·사물 그림·획득 안내 → 비네팅 → '이동' → Field) → 1280x720 겹침 점검 → Bootstrap Play 회귀 → ALL(백그라운드).
-3. 142 계획 작성 → 제작 → 획득 안내 패널과 메뉴 버튼 겹침 재점검.
-4. 137~142 전체 검진(사용자 지시: 1~2단계 구현 전부 끝난 뒤).
-5. 메인 저장소 커밋은 사용자 확인 후(137~141 전부 미커밋). 커밋 제외: `LiberationSans SDF - Fallback.asset`, 사용자 몫 `Art/Units/Archer`·`UnitBase_*.anim`.
+### B.1 다음 할 일
+1. 137~142 전체 검진(사용자 지시: 1~2단계 구현이 전부 끝난 뒤). 검진 중 코드 수정 금지, 결과만 보고.
+2. 메인 저장소 커밋은 사용자 확인 후(137~142 전부 미커밋). 커밋 제외: `LiberationSans SDF - Fallback.asset`, 사용자 몫 `Art/Units/Archer`·`UnitBase_*.anim`.
+
+2026-12-04 실측에서 고친 것: 오프닝 선택지(`#hide` 태그 추가), Yarn 방문 횟수 미기록(`YarnEncounterVariableStorage` 초기값), 선택 화면에 남던 대사창, 획득 안내 좌측 상단 이동(사용자 결정), 메뉴 버튼 자리만큼 재화 HUD·디버그 버튼 이동.
 
 ### B.2 주의
 - run_tests가 Unity 에디터 창이 백그라운드일 때 5분 이상 멈춤 → 사용자에게 에디터 창을 띄워 달라고 요청.
+- 테스트 실행 직후 씬을 열고 바로 Play하면 다른 씬으로 시작하는 경우가 있음(2026-12-04, 테스트 실행기의 씬 복원으로 추정) → Play 직전 `list_open_scenes`로 확인.
+- 선택 화면이 열린 채 Play를 끄면 Yarn 패키지 예외 1건(`SetSelectedOption was called...`) - 종료 순서 문제, 진행과 무관.
 - Play 실측에 ScreenCapture 쓰지 말 것(플레이어 루프 정지 사례).
 - 오프닝 Placeholder: 마차 `Wagon01`, 쪽지·조형물 `placeholder-personal-1/2`, 숲 배경 단색 - 5단계(적용)에서 테이블 행·그림으로 교체.
 
