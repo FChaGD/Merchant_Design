@@ -30,7 +30,7 @@
 2026-12-04 실측에서 고친 것: 오프닝 선택지(한 묶음으로 표시, 고른 것은 비활성), Yarn 방문 횟수 미기록(`YarnEncounterVariableStorage` 초기값), 선택 화면에 남던 대사창, 획득 안내 좌측 상단 이동(사용자 결정), 메뉴 버튼 자리만큼 재화 HUD·디버그 버튼 이동.
 
 ### B.1-1 사용자 수정 요청 7건 (2026-12-04, 제작 완료 - 사용자 인게임 확인 대기)
-내용은 기획 135 §4.1. ALL 1332/1332, Play 실측(Opening → 오프닝 → 이동 → 20%·50%·80%·도착 검문 → Hub) 통과, 1280×720 겹침 없음.
+내용은 기획 135 §4.1. ALL 1333/1333, Play 실측(Opening → 오프닝 → 이동 → 20%·50%·80%·도착 검문 → Hub) 통과, 1280×720 겹침 없음.
 
 - 첫 이동 대본: `Content/Dialogue/FirstTrip.yarn`(노드 `S1_*`), 조건 `seen:Opening`이라 Bootstrap Play에서는 나오지 않는다.
 - 추가한 행: 마차 `OldWagon`, 개인 물품 `note`·`pendant`·`old-hidden-pack`, 인물 `ifine`·`village_guard`.
