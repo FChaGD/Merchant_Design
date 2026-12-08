@@ -1,6 +1,6 @@
 # content 브랜치 세션 인계
 
-최종 갱신: 2026-12-04(142까지 제작 + 수정 요청 7건 완료)
+최종 갱신: 2026-12-08(플레이어 대화 커밋+push bb94119, 시나리오 엑셀 현행화, 첫 이동 키워드 엑셀 대기)
 
 목적: `content` 브랜치에서 진행 중인 작업을 세션 간에 이어가기 위한 살아있는 문서. 세부 근거는 각 기획/설계/제작 문서가 우선이며, 이 문서는 "지금 어디까지 왔고 다음에 뭘 할지"만 담는다. 새 세션마다 새 파일을 만들지 않고 이 문서를 직접 수정/삭제/갱신한다.
 
@@ -8,7 +8,43 @@
 
 ---
 
-## B. 발단 #1~#2 구현화 (2026-12-03~, 활성 — 다음 세션 시작점)
+## C. 플레이어 대화 시스템 구체화 기획 (2026-12-06~, 활성 — 다음 세션 시작점)
+
+### C.0 현재 위치 (2026-12-07)
+- 질의응답 종료, 기획 [144 플레이어 대화 시스템](../기획/시스템/144-2026-12-07-플레이어_대화_시스템_기획.md) **초안** 작성. 색인·116(N15 키워드 획득 안내, N16 캐릭터별 대사 대량 작성, E15 이피네 유닛화) 갱신. 문서 저장소 미커밋.
+- 대기: 사용자 엑셀에 첫 이동 키워드 추가 작성(144 §12.3) → 받으면 §12.3 채움. 144 §13 미정: 기존 Manual·ManualRepeat 행 처리(설계에서). 2026-12-07 결정: 기존 제거=같거나 낮은 우선순위만 제거, 우선순위 1이 최상.
+- 144 확정, 설계 145 확정, 제작계획 145 Task 1~10 **제작 완료**(2026-12-07, 미커밋). ALL 1399/1399, Play CLI 실측 통과(첫 이동 타임라인·합류 안내·해금·대상→주제·키워드 흐림·게이지 펄스·도착 중단·겹침). 장부 `.superpowers/sdd/145-.../progress.md`(Ruling 목록).
+  - Field 안내 패널 x .02~.28 y .72~.90, 상행 디버그 줄은 그 아래로 이동(`FieldNoticeLayout`). 기존 결함 발견: `UnitArtPlacementTests` 2건 간헐 실패(`BattlePlaceholderSprite` 정적 캐시 `??=`가 파괴된 스프라이트를 잡음, 미조치).
+- **검진 완료 → 수정 완료**(2026-12-07, 미커밋). ALL **1404/1404**(신규 5개, 수정 전 실패는 미확인). 설계 145 §4.3·§5.1·§5.2·§6.1·§6.2 반영.
+  - 권장1: 화면이 스스로 목록을 닫으면(버튼 재클릭·상단 조건 꺼짐) `IManualTalkView.ListClosed`로 진행자에 알림 → 상태 변경 때 재오픈 안 함.
+  - 권장2(사용자 결정 b): 마지막 대사 뒤 안내 명령 → 대본 정상 완료 후 안내 표시. `IAcquisitionNoticeLineSignal.OnScriptCompleted`, 진행자 소스 필드 `LineObserver`→`Notices`(상행 대화·Field 이벤트). 중단된 대본은 남겨 다음 대사에서 표시.
+  - 권장3: 열린 주제 목록의 대상이 동행에서 빠지면 대상 목록으로 복귀.
+  - 권장4: 없는 키워드·대상·확정 대화·인물 Id는 명령이 경고 후 건너뜀. 공용 생성 `PlayerTalkCommands.Create`(상주·디버그 창 공용, 조회는 실행 때마다).
+  - 참고 처리: 5 Field 언로드 시 안내 대기열·게이지 강조 Unbind(`FieldUIWiring`). 6 확정 대화는 행의 대상(화자 1명)에게만 - 규칙 `PlayerTalkCommandRules.ConfirmedSpeakerOf`(구 ConfirmedExists), 고르기·명령·검증기 모두 적용. 7·10 유지(이유: 공용 거르기는 소진·고용까지 걸러 재사용 불가 / 디버그 전용). 8 문서 정정. 11 `Assets/_Recovery/0.unity`는 커밋 제외(삭제 안 함).
+  - 미확인(Play): 목록 재클릭·이벤트 시작 후 목록이 닫힌 채 유지되는지, 마지막 대사 뒤 안내 표시. 미처리: Field 이벤트 선택지 직전 안내는 선택 뒤 다음 대사에서 뜸(오프닝은 선택지와 함께) - 지시 범위 밖, 맞출지 사용자 판단.
+- **2026-12-08**: `시나리오 작업물.xlsx`를 현행에 맞춤(1번 시트 비고 190초·14%·35%·39%, 60행 합류 안내·동행 판정 / 2번 시트 배경 숲길·UI형태 해설용 대사창·대사창·비고 3%·22%·46%). 기획 144 §12·135 §6에 처음 표기 대비 주석. 메인 커밋+push **bb94119**(content), Docs 커밋+push. develop 등 병합 미진행. 위 Play 미확인 항목은 그대로 남음.
+  - (이전) 다음: Play 확인 → 커밋 지시 대기(메인 + Docs 저장소 각각, Archer·UnitBase 아트 변경·`_Recovery`·Fallback 폰트 제외). 첫 이동 키워드는 사용자 엑셀 대기(144 §12.3·145 §8.4 → Keyword·KeywordStrings 시트 + `<<keyword_add>>` 위치, 그때 대상 생략 `<<keyword_add K>>` Yarn 실행도 확인).
+
+### C.1 경위
+1. 첫 이동 추가 대화(엑셀 2번 시트) 적용 전 타이밍 점검 → 엑셀 재생%로는 35% 대화가 50% 이벤트 0.9초 전에 끝나고, 90% 대화가 도착 검문과 겹침. 재계산안(기본 190초 등) → 144 §12.1에 적용 확정.
+2. 대화 시스템 구체화 전 메뉴 예외 처리 점검 → 수정 완료(C.5).
+3. 2026-12-06~07 질의응답 2라운드(16문항 + 8문항 + 후속 3+3문항) → 144.
+
+### C.2 현행 상행 대화 구조 (점검 결과)
+- 데이터 `Encounter.xlsx` Dialogue 시트, 대사 `Content/Dialogue/*.yarn`. 규칙 `TripDialogueSelector`, 진행 `TripDialogueDirector`, 껍데기 `TripDialogueCoordinator`, 화면 `FieldManualTalkView`.
+- 수동 대상 = 편성의 Character 유닛만(이피네 없음). 끝까지 본 대화만 기록. 해금 `ManualTalk` 조건 비어 있음. 키워드 없음.
+- 도착 시 정비창·방향성 지시 창은 이미 닫힘(`FieldUIController.cs:171-172`), 상행 대화는 안 멈춤(`ArrivalEventRunner`에 Halt 없음).
+- 이피네 합류는 `FirstTrip.yarn` 53줄 해설 대사뿐, 좌측 상단 안내 패널은 아이템 획득 전용(다음 대사 시작 시 표시).
+
+### C.5 메뉴 예외 처리 (2026-12-05~06, 완료)
+- 전환 중 메뉴 버튼 비활성(보이되 못 누름, `ISceneTransitionActivity`·`SceneTransitionActivityState`·`ISceneLoader.OnTransitionStarted`), 연출 숨김 중에도 비활성, 메뉴 정지 중 디버그 배속 초기화 지연. 설계 143 §5.3·§5.4.
+- 검진 2회 + 수정, ALL 1356/1356. 커밋 cb6334d(Docs f20782b), push, content→develop→battle·system·ui fast-forward 병합 완료(전 브랜치 cb6334d).
+- 미확인: 실제 상행 후 Field→Hub 슬라이드에서 버튼 상태, 비활성 모양(동그라미만 흐려지고 막대는 그대로 - 사용자 판단 대기).
+- 발견(미조치): 에디터에 Opening 씬을 연 채 Play하면 디버그 재진입 경로에서 Opening에 멈춘다(변경 전에도 동일). 에디터가 백그라운드면 Play 프레임이 안 돌아 CLI 검증 시 eval로 `Application.runInBackground = true`를 먼저 켠다.
+
+---
+
+## B. 발단 #1~#2 구현화 (2026-12-03~, 완료 — C의 배경)
 
 원칙: #1~#2에 반드시 필요한 요소만 설계·제작, 구체화가 필요한 시스템은 116에 기록만. 씬 흐름 Opening(새 게임) → Hub → Field → Hub. Bootstrap Play = Hub·전부 해금(디버깅용).
 근거: 기획 135(상세화 #1~#2, 확정)·136(4.5 점검). 설계 137~142 확정, 제작 순서 137→142, 각 설계마다 `_제작계획.md` 작성 후 이 세션 인라인 제작.
@@ -26,7 +62,7 @@
 
 ### B.1 다음 할 일
 1. 137~143 전체 검진과 권장 8건 수정 완료(2026-12-04, ALL 1351/1351). 메인 저장소 커밋 b46a490, content 푸시·develop 병합 완료
-2. battle·system·ui는 develop 병합 대기. 커밋 제외: `LiberationSans SDF - Fallback.asset`, 사용자 몫 `Art/Units/Archer`·`UnitBase_*.anim`·`UnitBase.controller`, `Assets/_Recovery/`.
+2. battle·system·ui 병합은 2026-12-06 완료(C.5). 커밋 제외: `LiberationSans SDF - Fallback.asset`, 사용자 몫 `Art/Units/Archer`·`UnitBase_*.anim`·`UnitBase.controller`, `Assets/_Recovery/`.
 
 2026-12-04 실측에서 고친 것: 오프닝 선택지(한 묶음으로 표시, 고른 것은 비활성), Yarn 방문 횟수 미기록(`YarnEncounterVariableStorage` 초기값), 선택 화면에 남던 대사창, 획득 안내 좌측 상단 이동(사용자 결정), 메뉴 버튼 자리만큼 재화 HUD·디버그 버튼 이동.
 
@@ -162,7 +198,7 @@
 
 ---
 
-## 0. 콘텐츠 기획 (2026-10-30~, 현재 진행은 §B)
+## 0. 콘텐츠 기획 (2026-10-30~, 현재 진행은 §C)
 
 ### 0.1 배경
 시스템은 대부분 구현됐지만 콘텐츠는 비어 있다. 테이블·Yarn 값은 전부 Placeholder 또는 테스트용(용병 "직업이름N", 도시 "도시 이름 N", 아이템 `placeholder-*`, 이벤트 E1~E4·QuestTest·Rest_*, Quest.xlsx 헤더만).
