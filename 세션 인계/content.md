@@ -55,7 +55,7 @@
 - 커밋+push: 메인 content `d1413c5`, ArtSource `7b2ee3c`, Docs `f3a629e`~. ALL 1591/1591(마지막 코드 변경 이후).
 - 검진 후 수정(상세 설계 153 §11·155 제작 반영): 반투명은 유닛을 한 장으로 합쳐 한 번만 적용(`PartsComposite`) / 공격 타이밍이 틀리면 묶음 전체를 쓰기 전에 거부 / `UnitPartsAssetTests` / 이펙트 그림 자르기+BC7(13.5→0.82MB), 원본 `ArtSource/UnitAnim/attack_fx/out/<종류>/` 자동 탐색 / 그림 힌트 `UnitCombatArt`.
 - 전투 파츠 순서(사용자 지적: 검사 볼 위 칼집): SortingGroup이 z를 무시 → 가져오기가 `sortingOrder`를 프리팹·클립에 기록.
-- 커밋하지 않은 파일(그대로 둠): `VibeProject1/Assets/_Recovery`(Unity 복구 파일), 루트의 도적2~4 정면 그림 3장.
+- (정리 완료, 2026-12-24) `Assets/_Recovery` 삭제, 루트의 도적2~4 정면 그림 3장 삭제(원본은 `ArtSource/예시`).
 - Ludo 잔여 약 138.31.
 
 ### F.2 작업 절차 (재생성·가져오기·확인)
@@ -294,7 +294,7 @@
 - 선택 화면이 열린 채 Play를 끄면 Yarn 패키지 예외 1건(`SetSelectedOption was called...`) - 종료 순서 문제, 진행과 무관.
 - Play 실측에 ScreenCapture 쓰지 말 것(플레이어 루프 정지 사례).
 - 오프닝 Placeholder: 숲 배경 단색 - 그림으로 교체.
-- `Assets/_Recovery/`(2026-12-04 에디터 비정상 종료 복구 씬, 미추적) - 커밋하지 말 것.
+- (삭제 완료, 2026-12-24) `Assets/_Recovery/` 복구 씬.
 
 ---
 
@@ -321,7 +321,7 @@
 1. `content` → `develop` 병합. 대기 커밋: `bb94119`·`3888f7b`·`29d9470`·`452c93c`·`84f2679`·`f617a4f`·`7601ea7`·`6a43ab8`. 이후 battle·system·ui는 develop을 거쳐 반영.
 2. (완료, 2026-12-24) 2026-12-16 에셋2 Release 업로드 - `asset2-2026-12-24`에 포함.
 3. (완료, 2026-12-24) 루트의 도적2~4 정면 그림 3장 정리.
-4. `VibeProject1/Assets/_Recovery/` 정리(Unity 자동 복구 씬 2개: 12-04, 12-16 강제 종료 때 생성). 내용 확인 후 삭제.
+4. (완료, 2026-12-24) `VibeProject1/Assets/_Recovery/` 정리.
 
 **다음 후보**: 기획 122 §6 잔여(방패병·괴수·적대자 그림, 진영 HUD, 마차·시설·잔해) 또는 §D 콘텐츠. Ludo 잔여 약 **186.81**.
 
